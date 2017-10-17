@@ -93,16 +93,6 @@ For `object3D`, it would simply do `instance.name = newValue`.
 #### Mounting into containers
 
 > Similar to appending children for DOM
-> ```jsx
->  // preparation:
->  let container = document.createElement("div");
->  
->  // this:
->  ReactDOM.render(<div name="myDiv" />, container);
->  
->  // would do:
->  container.appendChild(myDiv);
->  ```
 
 Places elements into containers that are passed through the `render` function.
 
