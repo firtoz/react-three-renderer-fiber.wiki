@@ -24,7 +24,28 @@ class MyClass extends React.Component{
 
 ## How do descriptors work?
 
-TODO
+Descriptors tell react how to render native elements.
+
+They can:
+- create instances
+- set properties
+- mount into containers
+- append children
+
+### Example
+
+```jsx
+ReactThreeRenderer.render(
+  <object3D position={new Vector3(1,2,3)}/>,
+  container);
+```
+
+This instructs `ReactThreeRenderer` to do these:
+- find the `object3D` descriptor
+- instruct it to:
+  - create an instance of `object3D`
+  - set its `position` property to `new Vector3(1,2,3)`
+  - mount it into the `container` object.
 
 ## Can you name them better?
 
