@@ -60,6 +60,28 @@ Currently, [a bit of magic](../tree/master/src/core/nativeTypes/index.ts):
 - this filename is used to help `ReactThreeRenderer` find that descriptor.
 - so when it looks for `meshBasicMaterial` it will use whatever is exported by `meshBasicMaterial.ts`.
 
+### Implementation for ReactThreeRenderer
+
+#### Creating instances
+
+TODO
+
+#### Setting properties
+
+TODO
+
+#### Mounting into containers
+
+TODO
+
+#### Children
+
+TODO
+
+#### Parents
+
+TODO
+
 ## Can you name them better?
 
 [help needed]
