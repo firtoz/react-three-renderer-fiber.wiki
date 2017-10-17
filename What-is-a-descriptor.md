@@ -64,33 +64,87 @@ Currently, [a bit of magic](../tree/master/src/core/nativeTypes/index.ts):
 
 #### Creating instances
 
-TODO
+> Similar to `document.createElement(elementType)`
+
+Receives initial properties and creates a copy of the requested type. This copy is called the `host instance`.
+
+For example, an `object3D` descriptor will create an `Object3D` object.
 
 #### Setting properties
 
-TODO
+> Similar to setting DOM attributes
+> 
+> `myDiv.id = "newID"`
+
+Handles modifications for each property of the element:
+```tsx
+<object3D
+  name="test-name"
+  position={new Vector3()}
+/>
+```
+
+The `name` and `position` are the properties.
+
+If the `name` property changes, how should this be reflected in the `host instance`?
+
+For `object3D`, it would simply do `instance.name = newValue`.
 
 #### Mounting into containers
 
-TODO
+> Similar to appending children for DOM
+> ```jsx
+>  // preparation:
+>  let container = document.createElement("div");
+>  
+>  // this:
+>  ReactDOM.render(<div name="myDiv" />, container);
+>  
+>  // would do:
+>  container.appendChild(myDiv);
+>  ```
 
-#### Children
+Places elements into containers that are passed through the `render` function.
 
-TODO
+For example:
 
-#### Parents
+```tsx
+// preparation:
+const container = new Object3D();
+ 
+// this:
+ReactThreeRenderer.render(<object3D name="myObject" />, container);
+ 
+// would do:
+container.add(myObject);
+```
 
-TODO
+#### Parents and children
 
-#### TypeScript hints
+Handles the nesting of elements.
 
-TODO
+For example:
+
+```tsx
+// preparation:
+const container = new Object3D();
+ 
+// this:
+ReactThreeRenderer.render(<object3D name="parentObject" >
+  <object3D name="childObject" />
+</object3D>, container);
+ 
+// would do:
+parent.add(child);
+// parent's child is now "childObject"
+// child's parent is now "parentObject"
+```
 
 #### Special descriptors
 
 ##### Wrappers
 
-TODO
+A lot of magic. TODO.
 
 ## Can you name them better?
 
