@@ -125,7 +125,7 @@ ReactThreeRenderer.render(<object3D name="parentObject" >
 </object3D>, container);
  
 // would do:
-parent.add(child);
+parentObject.add(childObject);
 // parent's child is now "childObject"
 // child's parent is now "parentObject"
 ```
