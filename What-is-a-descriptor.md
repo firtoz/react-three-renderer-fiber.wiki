@@ -82,6 +82,10 @@ TODO
 
 TODO
 
+#### TypeScript hints
+
+TODO
+
 #### Special descriptors
 
 ##### Wrappers
