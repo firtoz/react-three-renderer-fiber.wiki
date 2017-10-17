@@ -82,6 +82,12 @@ TODO
 
 TODO
 
+#### Special descriptors
+
+##### Wrappers
+
+TODO
+
 ## Can you name them better?
 
 [help needed]
