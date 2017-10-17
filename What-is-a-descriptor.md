@@ -53,7 +53,7 @@ This instructs `ReactThreeRenderer` to do these:
  
 ### How does ReactThreeRenderer find descriptors?
 
-Currently, a bit of magic:
+Currently, [a bit of magic](../tree/master/src/core/nativeTypes/index.ts):
 - it looks in the [src/core/nativeTypes/types](../tree/master/src/core/nativeTypes/types) directory, for all `*.ts` files.
 - for each `*.ts` file, it extracts the filename, 
   - e.g. `meshBasicMaterial.ts` -> `meshBasicMaterial`.
