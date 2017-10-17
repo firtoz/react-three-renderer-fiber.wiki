@@ -1,4 +1,6 @@
 ## [Wiki Home](Home)
 
-Guides:
-- [Adding a new descriptor](Adding-a-new-descriptor)
+Descriptors:
+- [What is a descriptor?](What-is-a-descriptor)
+- [How to create](adding-a-new-descriptor)
+- [How to add / modify properties](updating-descriptor-properties)
