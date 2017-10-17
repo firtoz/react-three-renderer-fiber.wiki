@@ -36,7 +36,7 @@ They can:
 
 ```jsx
 ReactThreeRenderer.render(
-  <object3D position={new Vector3(1,2,3)}/>,
+  <object3D position = {new Vector3(1,2,3)} />,
   container);
 ```
 
