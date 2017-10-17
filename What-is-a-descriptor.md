@@ -5,13 +5,13 @@ A descriptor allows React to create native elements.
 An element is an object that is sent to react to be rendered.
 
 For example, for React-DOM, these are all native elements:
-- `<h1/>`
-- `<div/>`
-- `<span/>`
+- `<h1 />`
+- `<div />`
+- `<span />`
 
 And these are component elements:
-- `<MyClass/>`
-- `<SignupForm/>`
+- `<MyClass />`
+- `<SignupForm />`
 
 Where
 ```jsx
