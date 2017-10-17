@@ -50,6 +50,15 @@ This instructs `ReactThreeRenderer` to do these:
 (Actually in the background `ReactThreeRenderer` talks to a "reconciler" 
  but more info about that to be found \[here\](TODO: find a good link
  to describe reconcilers))
+ 
+### How does ReactThreeRenderer find descriptors?
+
+Currently, a bit of magic:
+- it looks in the [src/core/nativeTypes/types](../tree/master/src/core/nativeTypes/types) directory, for all `*.ts` files.
+- for each `*.ts` file, it extracts the filename, 
+  - e.g. `meshBasicMaterial.ts` -> `meshBasicMaterial`.
+- this filename is used to help `ReactThreeRenderer` find that descriptor.
+- so when it looks for `meshBasicMaterial` it will use whatever is exported by `meshBasicMaterial.ts`.
 
 ## Can you name them better?
 
