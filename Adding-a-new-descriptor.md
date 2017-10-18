@@ -12,7 +12,8 @@ abstract class ReactThreeRendererDescriptor< //
   /**
    * @typedef {*} ReactThreeRendererDescriptor.TProps
    * @type ReactThreeRendererDescriptor.TProps
-   * The expected property types to be used for host instance creation and property updates.
+   * The expected property types to be used for host instance creation 
+   * and property updates.
    */
   TProps = any,
   /**
@@ -35,16 +36,6 @@ abstract class ReactThreeRendererDescriptor< //
   TChild = any>{
  
   /* ... */
-  
-  /**
-   * This function should create a host instance using the properties.
-   * @param {TProps} props
-   * The properties of the element
-   * @param {*} rootContainerInstance
-   * The object that `ReactTHREERenderer.render` was called upon.
-   * @return {TInstance} The new host instance
-   */
-  public abstract createInstance(props: TProps, rootContainerInstance: any): TInstance;
 }
 ```
 
@@ -61,10 +52,14 @@ interface IObject3DProps extends IPropsWithChildren {
 }
  
 class Object3DDescriptorBase<
-  TProps extends IObject3DProps,                // expecting all object3D types to have the properties above
-  T extends Object3D,                           // expecting all object3D types to extend Object3D
-  TChild = Object3D,                            // expecting all children to be Object3D by default
-  TParent = Object3D>                           // and their parents to be Object3D by default
+  // expecting all object3D types to have the properties above
+  TProps extends IObject3DProps,                
+  // expecting all object3D types to extend Object3D
+  T extends Object3D,                           
+  // expecting all children to be Object3D by default
+  TChild = Object3D,                            
+  // and their parents to be Object3D by default
+  TParent = Object3D>                           
   extends ReactThreeRendererDescriptor<TProps,
     T,
     TParent,
@@ -115,7 +110,23 @@ declare global {
 
 ### createInstance
 
-
+```typescript
+abstract class ReactThreeRendererDescriptor< //
+  TProps = any,
+  TInstance = any,
+  TParent = any,
+  TChild = any>{
+  /**
+   * This function should create a host instance using the properties.
+   * @param {TProps} props
+   * The properties of the element
+   * @param {*} rootContainerInstance
+   * The object that `ReactTHREERenderer.render` was called upon.
+   * @return {TInstance} The new host instance
+   */
+  public abstract createInstance(props: TProps, rootContainerInstance: any): TInstance;
+}
+```
 
 ## Export
 
