@@ -104,8 +104,9 @@ e.g.
 declare global {
   namespace JSX {
     interface IntrinsicElements {
-      pointLight: IThreeElementPropsBase<PointLight>  // IThreeElementPropsBase declares the `key` and `ref` props
-                                                      // used for all react elements
+      // IThreeElementPropsBase declares the `key` and `ref` props
+      // used for all react elements
+      pointLight: IThreeElementPropsBase<PointLight>
         & IPointLightProps;
     }
   }
