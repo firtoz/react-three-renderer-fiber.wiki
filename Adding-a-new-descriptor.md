@@ -71,6 +71,8 @@ class Object3DDescriptorBase<
     TChild>{/* ... */}
 ```
 
+Ideally most descriptors would be extending `Object3DDescriptorBase`, `MaterialDescriptorBase`, and so on.
+
 ## Define property types (for TypeScript)
 
 These property types will be used for host instance creation and property updating
