@@ -178,11 +178,6 @@ function hasSimpleProp(
  * What the properties of the element were before the update.
  * @param {TProps} newProps
  * What the current properties of the element are.
- *
- * @type {function (instance: TInstance,
- *                  newValue: TPropType,
- *                  oldProps: TProps,
- *                  newProps: TProps): number}
  */
 type PropertyUpdater< //
   /**
