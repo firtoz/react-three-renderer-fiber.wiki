@@ -124,7 +124,9 @@ abstract class ReactThreeRendererDescriptor< //
    * The object that `ReactTHREERenderer.render` was called upon.
    * @return {TInstance} The new host instance
    */
-  public abstract createInstance(props: TProps, rootContainerInstance: any): TInstance;
+  public abstract createInstance(
+    props: TProps, 
+    rootContainerInstance: any): TInstance;
 }
 ```
 
@@ -160,7 +162,10 @@ This can be done in various ways:
  * @param {boolean} wantsRepaint
  * Should the modification of this property trigger a re-render?
  */
-function hasSimpleProp(propName: string, updateInitial: boolean = true, wantsRepaint: boolean = true);
+function hasSimpleProp(
+  propName: string,
+  updateInitial: boolean = true,
+  wantsRepaint: boolean = true);
  
 /**
  * A property updater function.
@@ -230,16 +235,18 @@ function hasProp< //
  * @param {string[]} propNames
  * The names of the properties
  * @param {PropertyUpdater<TProps, TInstance, TProp>} updateFunction
- * Similar to `hasProp`s updateFunction, but it will expect a key-value pair of `propertyName` to `newValue`
+ * Similar to `hasProp`s updateFunction, but it will expect
+ * a key-value pair of `propertyName` to `newValue`
  * @param {boolean} updateInitial
  * Handle updating of the property here.
  * @param {boolean} wantsRepaint
  * Does this property need to be updated right after host instance creation?
  */
-function hasPropGroup<TProp>(propNames: string[],
-                              updateFunction: PropertyUpdater<TProps, TInstance, TProp>,
-                              updateInitial: boolean = true,
-                              wantsRepaint: boolean = true);
+function hasPropGroup<TProp>(
+  propNames: string[],
+  updateFunction: PropertyUpdater<TProps, TInstance, TProp>,
+  updateInitial: boolean = true,
+  wantsRepaint: boolean = true);
 ```
 
 
@@ -278,7 +285,11 @@ class PointLightDescriptor extends Object3DDescriptorBase<IPointLightProps,
   }
  
   public createInstance(props: IPointLightProps) {
-    return new THREE.PointLight(props.color, props.intensity, props.distance, props.decay);
+    return new THREE.PointLight(
+      props.color,
+      props.intensity,
+      props.distance,
+      props.decay);
   }
 }
  
