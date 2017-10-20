@@ -143,7 +143,6 @@ This can be done in various ways:
 - [hasSimpleProp](#hassimpleprop):
   - When you know the property will be updated via simple assignments. 
   
-    For example:
     ```typescript
       this.hasSimpleProp(name);
     ```
@@ -151,6 +150,7 @@ This can be done in various ways:
     Whenever the `name` property of an object changes, this will do `object.name = newName`.
 - [hasProp](#hasprop):
   - For more complex updating, for example for a `color` property:
+  
     ```typescript
       this.hasProp("color", (instance: PointLight,
                              newValue: any): void => {
@@ -158,8 +158,19 @@ This can be done in various ways:
       });
     ```
 - [hasPropGroup](#haspropgroup):
-  - When you want to update multiple properties at once. For example, `clearColor` and `clearAlpha`:
-  `renderer.setClearColor(newClearColor, newClearAlpha)`.
+  - When you want to update multiple properties at once:
+  
+    ```typescript
+    this.hasPropGroup(["width", "height"], (instance: WebGLRenderer,
+                                            newSize: {
+                                              width?: number,
+                                              height?: number,
+                                            }) => {
+      const updatedSize: { width: number, height: number } = Object.assign({}, instance.getSize(), newSize);
+
+      instance.setSize(updatedSize.width, updatedSize.height);
+    });
+    ```
   
 ###### hasSimpleProp
 
