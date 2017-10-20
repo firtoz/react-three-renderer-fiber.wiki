@@ -17,8 +17,8 @@ The filename should match what you're describing:
 ## Define property types (for TypeScript)
 
 These property types will be used for providing hints for:
- - providing hints for usage (see [IntrinsicElements](#IntrinsicElements) below)
- - host instance creation (see [createInstance](#createInstance))
+ - providing hints for usage (see [IntrinsicElements](#place-within-intrinsicelements) below)
+ - host instance creation (see [createInstance](#createinstance))
  - property updating (see []).
 
 e.g.
