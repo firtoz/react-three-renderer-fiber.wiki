@@ -7,7 +7,7 @@ Don't worry about complicated ones yet.
 All descriptors must be placed within `\src\core\hostDescriptors\descriptors`,
 under an appropriate subdirectory:
 - For example materials can go within `materials`, geometries within `geometries`.
-- If you're not sure, just place the file anywhere within `types`.
+- If you're not sure, just place the file anywhere within `descriptors`.
 
 The filename should match what you're describing:
 - For a `<meshBasicMaterial/>`, the filename should be `meshBasicMaterial.ts`.
@@ -16,7 +16,10 @@ The filename should match what you're describing:
 
 ## Define property types (for TypeScript)
 
-These property types will be used for host instance creation and property updating
+These property types will be used for providing hints for:
+ - providing hints for usage (see [IntrinsicElements](#IntrinsicElements) below)
+ - host instance creation (see [createInstance](#createInstance))
+ - property updating (see []).
 
 e.g.
 
@@ -35,9 +38,9 @@ These are used in order to allow TypeScript to see them as React Elements, and f
 
 For example, it prevents a `<pointLight />` from having any property apart from what's defined in the interface above:
  - `color`, 
- - `intensity`
+ - `intensity`,
  - `distance`,
- - `decay`
+ - `decay`.
 
 e.g.
 
@@ -131,6 +134,8 @@ which in turn extend `ReactThreeRendererDescriptor`.
 #### Constructor
 
 The constructor is the place to declare property updates.
+
+##### Property Update Functions
 
 For each property defined in the interface above, you need to create update functions.
 
