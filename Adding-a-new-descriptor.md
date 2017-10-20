@@ -1,8 +1,65 @@
-# Most Descriptors
+There are easy descriptors and complicated descriptors.
+
+Don't worry about complicated ones yet.
+
+## File paths
+
+All descriptors must be placed within `\src\core\hostDescriptors\descriptors`,
+under an appropriate subdirectory:
+- For example materials can go within `materials`, geometries within `geometries`.
+- If you're not sure, just place the file anywhere within `types`.
+
+The filename should match what you're describing:
+- For a `<meshBasicMaterial/>`, the filename should be `meshBasicMaterial.ts`.
+
+## Typescript Metadata
+
+## Define property types (for TypeScript)
+
+These property types will be used for host instance creation and property updating
+
+e.g.
+
+```typescript
+interface IPointLightProps extends IObject3DProps {
+  color?: number | string;
+  intensity?: number;
+  distance?: number;
+  decay?: number;
+}
+```
+
+## Place within IntrinsicElements
+
+These are used in order to allow TypeScript to see them as React Elements, and for validation.
+
+For example, it prevents a `<pointLight />` from having any property apart from what's defined in the interface above:
+ - `color`, 
+ - `intensity`
+ - `distance`,
+ - `decay`
+
+e.g.
+
+```typescript
+declare global {
+  namespace JSX {
+    interface IntrinsicElements {
+      // IThreeElementPropsBase declares the `key` and `ref` props
+      // used for all react elements
+      pointLight: IThreeElementPropsBase<PointLight>
+        & IPointLightProps;
+    }
+  }
+}
+```
 
 ## Descriptor classes
 
-All ReactThreeRenderer descriptors must extend:
+### Extend:
+
+All ReactThreeRenderer descriptors must extend `ReactThreeRendererDescriptor`:
+
 ```typescript
 
 /**
@@ -66,78 +123,14 @@ class Object3DDescriptorBase<
     TChild>{/* ... */}
 ```
 
-Ideally most descriptors would be extending `Object3DDescriptorBase`, `MaterialDescriptorBase`, and so on.
+Most descriptors would be extending `Object3DDescriptorBase`, `MaterialDescriptorBase`, and so on,
+which in turn extend `ReactThreeRendererDescriptor`.
 
-## Define property types (for TypeScript)
+### Descriptor Methods
 
-These property types will be used for host instance creation and property updating
+#### Constructor
 
-e.g.
-
-```typescript
-interface IPointLightProps extends IObject3DProps {
-  color?: number | string;
-  intensity?: number;
-  distance?: number;
-  decay?: number;
-}
-```
-
-## Define IntrinsicElements
-
-These are used in order to allow TypeScript to see them as React Elements, and for validation.
-
-For example, it prevents a `<pointLight />` from having any property apart from what's defined in the interface above:
- - `color`, 
- - `intensity`
- - `distance`,
- - `decay`
-
-e.g.
-
-```typescript
-declare global {
-  namespace JSX {
-    interface IntrinsicElements {
-      // IThreeElementPropsBase declares the `key` and `ref` props
-      // used for all react elements
-      pointLight: IThreeElementPropsBase<PointLight>
-        & IPointLightProps;
-    }
-  }
-}
-```
-
-### createInstance
-
-```typescript
-abstract class ReactThreeRendererDescriptor< //
-  TProps = any,
-  TInstance = any,
-  TParent = any,
-  TChild = any>{
-  /**
-   * This function should create a host instance using the properties.
-   * @param {TProps} props
-   * The properties of the element
-   * @param {*} rootContainerInstance
-   * The object that `ReactTHREERenderer.render` was called upon.
-   * @return {TInstance} The new host instance
-   */
-  public abstract createInstance(
-    props: TProps, 
-    rootContainerInstance: any): TInstance;
-}
-```
-
-## Export
-
-```ts
-export default new PointLightDescriptor();
-```
-
-
-### Define props
+The constructor is the place to declare property updates.
 
 For each property defined in the interface above, you need to create update functions.
 
@@ -244,6 +237,37 @@ function hasPropGroup<TProp>(
   wantsRepaint: boolean = true);
 ```
 
+#### createInstance
+
+This method is used to create the host instances.
+
+```typescript
+abstract class ReactThreeRendererDescriptor< //
+  TProps = any,
+  TInstance = any,
+  TParent = any,
+  TChild = any>{
+  /**
+   * This function should create a host instance using the properties.
+   * @param {TProps} props
+   * The properties of the element
+   * @param {*} rootContainerInstance
+   * The object that `ReactTHREERenderer.render` was called upon.
+   * @return {TInstance} The new host instance
+   */
+  public abstract createInstance(
+    props: TProps, 
+    rootContainerInstance: any): TInstance;
+}
+```
+
+### Export
+
+You should export an instance of your descriptor class.
+
+```ts
+export default new PointLightDescriptor();
+```
 
 ## Example descriptor
 
@@ -290,7 +314,3 @@ class PointLightDescriptor extends Object3DDescriptorBase<IPointLightProps,
  
 export default new PointLightDescriptor();
 ```
-
-# Complex descriptors
-
-TODO

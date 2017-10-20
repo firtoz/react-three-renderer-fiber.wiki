@@ -1,4 +1,4 @@
-A descriptor allows React to create native elements.
+Descriptors tell react how to render native elements.
 
 ## What is an element?
 
@@ -23,8 +23,6 @@ class MyClass extends React.Component{
 ```
 
 ## How do descriptors work?
-
-Descriptors tell react how to render native elements.
 
 They can:
 - create instances
@@ -53,9 +51,9 @@ This instructs `ReactThreeRenderer` to do these:
  
 ### How does ReactThreeRenderer find descriptors?
 
-Currently, [a bit of magic](../tree/master/src/core/nativeTypes/index.ts):
-- it looks in the [src/core/nativeTypes/types](../tree/master/src/core/nativeTypes/types) directory, for all `*.ts` files.
-- for each `*.ts` file, it extracts the filename, 
+Currently, [a bit of magic](../tree/master/src/core/hostDescriptors/index.ts):
+- it looks in the [src/core/hostDescriptors/descriptors](../tree/master/src/core/hostDescriptors/descriptors) directory, for all `*.ts` files.
+- for each `*.ts` file, it extracts the filename,
   - e.g. `meshBasicMaterial.ts` -> `meshBasicMaterial`.
 - this filename is used to help `ReactThreeRenderer` find that descriptor.
 - so when it looks for `meshBasicMaterial` it will use whatever is exported by `meshBasicMaterial.ts`.
