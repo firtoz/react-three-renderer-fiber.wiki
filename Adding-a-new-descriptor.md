@@ -137,7 +137,7 @@ The constructor is the place to declare property updates.
 
 ##### Property Update Functions
 
-For each property defined in the interface above, you need to create update functions.
+For each property defined in the [interface above](#define-property-types-(for-typescript)), you need to create update functions.
 
 This can be done in various ways:
 - `hasSimpleProp`:
