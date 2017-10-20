@@ -304,7 +304,7 @@ abstract class ReactThreeRendererDescriptor< //
 You should export an instance of your descriptor class.
 
 ```ts
-export default new PointLightDescriptor();
+export default PointLightDescriptor;
 ```
 
 ## Example descriptor
@@ -350,5 +350,5 @@ class PointLightDescriptor extends Object3DDescriptorBase<IPointLightProps,
   }
 }
  
-export default new PointLightDescriptor();
+export default PointLightDescriptor;
 ```
