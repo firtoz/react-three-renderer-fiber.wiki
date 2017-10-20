@@ -140,15 +140,28 @@ The constructor is the place to declare property updates.
 For each property defined in the [interface above](#define-property-types-(for-typescript)), you need to create update functions.
 
 This can be done in various ways:
-- `hasSimpleProp`:
-  - When you know the property will be updated via simple assignments. For example, `name`.
-  Whenever the `name` property of an object changes, you just need to do `object.name = newName`.
-- `hasProp`:
-  - For more complex updating, for example for a `position` property:
-  `object.position.copy(newPosition)`.
-- `hasPropGroup`:
+- [hasSimpleProp](#hassimpleprop):
+  - When you know the property will be updated via simple assignments. 
+  
+    For example:
+    ```typescript
+      this.hasSimpleProp(name);
+    ```
+     
+    Whenever the `name` property of an object changes, this will do `object.name = newName`.
+- [hasProp](#hasprop):
+  - For more complex updating, for example for a `color` property:
+    ```typescript
+      this.hasProp("color", (instance: PointLight,
+                             newValue: any): void => {
+        instance.color.set(newValue);
+      });
+    ```
+- [hasPropGroup](#haspropgroup):
   - When you want to update multiple properties at once. For example, `clearColor` and `clearAlpha`:
   `renderer.setClearColor(newClearColor, newClearAlpha)`.
+  
+###### hasSimpleProp
 
 ```typescript
 /**
@@ -195,7 +208,11 @@ type PropertyUpdater< //
                 newValue: TPropType,
                 oldProps: TProps,
                 newProps: TProps) => void;
- 
+```
+
+###### hasProp
+
+```typescript
 /**
  * Allows you to define an update function for a single property.
  * 
@@ -223,6 +240,11 @@ function hasProp< //
          updateInitial: boolean = true,
          wantsRepaint: boolean = true);
  
+```
+
+###### hasPropGroup
+
+```typescript
 /**
  * Helps to update multiple properties at once.
  * @param {string[]} propNames
@@ -303,8 +325,8 @@ class PointLightDescriptor extends Object3DDescriptorBase<IPointLightProps,
     super();
  
     this.hasProp("color", (instance: PointLight,
-                           newValue: number | string): void => {
-      instance.color.set(newValue as any);
+                           newValue: any): void => {
+      instance.color.set(newValue);
     }, false);
   }
  
